@@ -36,11 +36,27 @@
       <img class="modal-image" alt="" hidden>
       <blockquote class="modal-quote"></blockquote>
       <p class="modal-by"></p>
-      <a class="puzzle-link" href="#">
-        <span class="puzzle-kicker">Today's puzzle</span>
-        <span class="puzzle-name"></span>
-        <span class="puzzle-arrow" aria-hidden="true">→</span>
-      </a>
+      <div class="mode-choice" role="group" aria-label="Velg dagens oppgave">
+        <button class="mode-btn" type="button" data-mode="krevende" aria-expanded="false" aria-controls="mode-krevende">Krevende</button>
+        <button class="mode-btn" type="button" data-mode="kjapp" aria-expanded="false" aria-controls="mode-kjapp">Kjapp</button>
+      </div>
+
+      <div class="mode-panel" id="mode-krevende" hidden>
+        <a class="puzzle-link" href="#">
+          <span class="puzzle-kicker">Today's puzzle</span>
+          <span class="puzzle-name"></span>
+          <span class="puzzle-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mode-panel kjapp" id="mode-kjapp" hidden>
+        <p class="kjapp-kicker">Visste du at…</p>
+        <p class="kjapp-fact"></p>
+        <p class="kjapp-kicker">Dagens tenkenøtt</p>
+        <p class="kjapp-riddle"></p>
+        <button class="kjapp-reveal" type="button">Vis svar</button>
+        <p class="kjapp-answer" hidden></p>
+      </div>
     </div>
   </dialog>
 

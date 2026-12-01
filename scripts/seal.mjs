@@ -8,7 +8,7 @@
 //   npm run seal -- --demo -> writes demo/sealed/ with dummy content that
 //                             unlocks over the next few minutes (local testing)
 //
-// How it works: each door (quote + puzzle + puzzle input) is encrypted with
+// How it works: each door (quote + kjapp fact/riddle + puzzle + puzzle input) is encrypted with
 // drand timelock encryption (tlock) to the drand "quicknet" round at midnight
 // on that day. The key for a round does not exist until the drand network
 // publishes that round's signature, so nobody (including you) can decrypt
@@ -138,6 +138,11 @@ async function loadDoors() {
         content: {
           quote: `This is a placeholder quote for door ${d}. Real content is never used in demo mode.`,
           quoteBy: "Demo",
+          kjapp: {
+            fact: `Demo fun fact for door ${d}.`,
+            riddle: `Demo riddle for door ${d}: what is 2 + 2?`,
+            answer: "4",
+          },
         },
         puzzle: {
           title: `Demo puzzle ${d}`,
@@ -161,6 +166,10 @@ async function loadDoors() {
     const entry = cfg.doors?.[d];
     if (!entry) throw new Error(`secret/doors.json is missing door ${d}`);
     const content = { quote: entry.quote ?? "", quoteBy: entry.quoteBy ?? "" };
+    if (entry.kjapp) {
+      const { fact = "", riddle = "", answer = "" } = entry.kjapp;
+      content.kjapp = { fact, riddle, answer };
+    }
     if (entry.image) content.image = await photoDataUrl(entry.image, 1600, 82);
     const doorPhoto = entry.doorPhoto ? {
       photo: await photoDataUrl(entry.doorPhoto, 700, 78, { rotate: entry.doorPhotoRotate, mirror: entry.doorPhotoMirror }),

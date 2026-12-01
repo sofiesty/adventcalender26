@@ -132,8 +132,37 @@ function showContent(day, content) {
   link.href = puzzleUrl(day);
   link.querySelector(".puzzle-name").textContent = content.puzzle?.title ?? "Today's puzzle";
   link.classList.toggle("done", !!solvedAnswer(day));
+
+  const k = content.kjapp;
+  modal.querySelector('.mode-btn[data-mode="kjapp"]').hidden = !k;
+  if (k) {
+    modal.querySelector(".kjapp-fact").textContent = k.fact || "";
+    modal.querySelector(".kjapp-riddle").textContent = k.riddle || "";
+    modal.querySelector(".kjapp-answer").textContent = k.answer || "";
+    modal.querySelector(".kjapp-reveal").hidden = !k.answer;
+  }
+  modal.querySelector(".kjapp-answer").hidden = true;
+  setMode(null);
   modal.showModal();
 }
+
+// "Krevende" (the day's puzzle) / "Kjapp" (fun fact + quick riddle) switch.
+function setMode(mode) {
+  for (const btn of modal.querySelectorAll(".mode-btn")) {
+    const on = btn.dataset.mode === mode;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-expanded", String(on));
+  }
+  modal.querySelector("#mode-krevende").hidden = mode !== "krevende";
+  modal.querySelector("#mode-kjapp").hidden = mode !== "kjapp";
+}
+for (const btn of modal.querySelectorAll(".mode-btn")) {
+  btn.addEventListener("click", () => setMode(btn.classList.contains("active") ? null : btn.dataset.mode));
+}
+modal.querySelector(".kjapp-reveal").addEventListener("click", (e) => {
+  e.currentTarget.hidden = true;
+  modal.querySelector(".kjapp-answer").hidden = false;
+});
 modal.querySelector(".modal-close").addEventListener("click", () => modal.close());
 modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
